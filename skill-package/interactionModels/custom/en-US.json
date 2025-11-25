@@ -1,0 +1,188 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "hydrate me",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "StartRemindersIntent",
+          "slots": [],
+          "samples": [
+            "start reminders",
+            "begin reminders",
+            "turn on reminders",
+            "activate reminders",
+            "enable reminders",
+            "start hydration reminders",
+            "remind me to drink water",
+            "start water reminders"
+          ]
+        },
+        {
+          "name": "StopRemindersIntent",
+          "slots": [],
+          "samples": [
+            "stop reminders",
+            "cancel reminders",
+            "turn off reminders",
+            "disable reminders",
+            "deactivate reminders",
+            "stop hydration reminders",
+            "stop water reminders",
+            "cancel all reminders"
+          ]
+        },
+        {
+          "name": "SetFrequencyIntent",
+          "slots": [
+            {
+              "name": "frequency",
+              "type": "FrequencyType"
+            }
+          ],
+          "samples": [
+            "set reminder frequency to {frequency} minutes",
+            "change frequency to {frequency} minutes",
+            "set frequency to {frequency} minutes",
+            "remind me every {frequency} minutes",
+            "change reminder to {frequency} minutes",
+            "set reminder to {frequency} minutes",
+            "update frequency to {frequency} minutes",
+            "make it {frequency} minutes"
+          ]
+        },
+        {
+          "name": "SetTimeWindowIntent",
+          "slots": [
+            {
+              "name": "startTime",
+              "type": "AMAZON.TIME"
+            },
+            {
+              "name": "endTime",
+              "type": "AMAZON.TIME"
+            }
+          ],
+          "samples": [
+            "set reminder time window from {startTime} to {endTime}",
+            "set time window from {startTime} to {endTime}",
+            "remind me from {startTime} to {endTime}",
+            "set reminders from {startTime} to {endTime}",
+            "change time window to {startTime} to {endTime}",
+            "set reminder hours from {startTime} to {endTime}",
+            "only remind me between {startTime} and {endTime}",
+            "remind me between {startTime} and {endTime}"
+          ]
+        },
+        {
+          "name": "GetStatusIntent",
+          "slots": [],
+          "samples": [
+            "what's my status",
+            "what are my settings",
+            "tell me my current settings",
+            "what's my reminder frequency",
+            "what's my time window",
+            "show me my settings",
+            "get my settings"
+          ]
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        }
+      ],
+      "types": [
+        {
+          "name": "FrequencyType",
+          "values": [
+            {
+              "name": {
+                "value": "45"
+              }
+            },
+            {
+              "name": {
+                "value": "60"
+              }
+            },
+            {
+              "name": {
+                "value": "75"
+              }
+            },
+            {
+              "name": {
+                "value": "90"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "dialog": {
+      "intents": [
+        {
+          "name": "SetTimeWindowIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "startTime",
+              "type": "AMAZON.TIME",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Slot.1234567890.123456789"
+              }
+            },
+            {
+              "name": "endTime",
+              "type": "AMAZON.TIME",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Slot.1234567890.987654321"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "prompts": [
+      {
+        "id": "Elicit.Slot.1234567890.123456789",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "What time should I start sending reminders?"
+          }
+        ]
+      },
+      {
+        "id": "Elicit.Slot.1234567890.987654321",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "What time should I stop sending reminders?"
+          }
+        ]
+      }
+    ]
+  }
+}

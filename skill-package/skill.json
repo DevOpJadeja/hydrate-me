@@ -1,0 +1,62 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "en-US": {
+          "summary": "A skill that reminds you to drink water and stay hydrated",
+          "examplePhrases": [
+            "Alexa, open Hydrate Me",
+            "Alexa, ask Hydrate Me to start reminders",
+            "Alexa, ask Hydrate Me to set reminder frequency to 60 minutes"
+          ],
+          "keywords": [
+            "hydration",
+            "water",
+            "health",
+            "reminder",
+            "wellness",
+            "drink water"
+          ],
+          "name": "Hydrate Me",
+          "description": "Hydrate Me helps you stay healthy by reminding you to drink water throughout the day. Set your preferred reminder frequency (45, 60, 75, or 90 minutes) and customize your active hours. Each reminder includes motivational health quotes to keep you inspired. The skill automatically adjusts to your location's sunrise and sunset times, or you can set custom reminder windows.",
+          "smallIconUri": "file://assets/images/small-icon.png",
+          "largeIconUri": "file://assets/images/large-icon.png"
+        }
+      },
+      "isAvailableWorldwide": true,
+      "testingInstructions": "1. Say 'Alexa, open Hydrate Me'\n2. Grant reminder permissions when prompted\n3. Say 'start reminders' to begin\n4. Test different frequencies: 'set reminder frequency to 60 minutes'\n5. Test time windows: 'set reminder time window from 8 AM to 8 PM'",
+      "category": "HEALTH_AND_FITNESS",
+      "distributionCountries": []
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "uri": "arn:aws:lambda:us-east-1:123456789012:function:hydrate-me"
+        },
+        "interfaces": []
+      }
+    },
+    "manifestVersion": "1.0",
+    "permissions": [
+      {
+        "name": "alexa::alerts:reminders:skill:readwrite"
+      },
+      {
+        "name": "alexa::devices:all:geolocation:read"
+      }
+    ],
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "usesPersonalInfo": false,
+      "isChildDirected": false,
+      "isExportCompliant": true,
+      "containsAds": false,
+      "locales": {
+        "en-US": {
+          "privacyPolicyUrl": "https://example.com/privacy-policy",
+          "termsOfUseUrl": "https://example.com/terms-of-use"
+        }
+      }
+    }
+  }
+}

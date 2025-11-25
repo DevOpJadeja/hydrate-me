@@ -1,0 +1,9 @@
+# Alexa Skills Kit SDK for Python
+ask-sdk-core==1.19.0
+ask-sdk-model==1.82.0
+
+# For reminder management
+ask-sdk-runtime==1.19.0
+
+# Standard library dependencies (usually included but listed for completeness)
+# These are typically already available in Python 3.12
